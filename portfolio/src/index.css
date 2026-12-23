@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #fafafc;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-body: #4b5563;
+  --color-grad-start: #833ab4;
+  --color-grad-mid: #e1306c;
+  --color-grad-end: #f77737;
+}
+
+@layer base {
+  html {
+    background-color: #fafafc;
+    color: #111827;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fafafc;
+    color: #4b5563;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #111827;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e1306c;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature sunset-to-violet gradient utilities */
+.ig-gradient {
+  background: linear-gradient(135deg, #833ab4 0%, #e1306c 52%, #f77737 100%);
+}
+
+.ig-gradient-soft {
+  background: linear-gradient(
+    135deg,
+    rgba(131, 58, 180, 0.08) 0%,
+    rgba(225, 48, 108, 0.08) 52%,
+    rgba(247, 119, 55, 0.08) 100%
+  );
+}
+
+.ig-gradient-text {
+  background: linear-gradient(135deg, #833ab4 0%, #e1306c 52%, #f77737 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ig-gradient-line-y {
+  background: linear-gradient(180deg, #833ab4 0%, #e1306c 52%, #f77737 100%);
+}
+
+.ig-gradient-line-x {
+  background: linear-gradient(90deg, #833ab4 0%, #e1306c 52%, #f77737 100%);
+}
+
+/* Light elevated portfolio card */
+.portfolio-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow:
+    0 1px 2px rgba(17, 24, 39, 0.03),
+    0 10px 28px -14px rgba(17, 24, 39, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover {
+  border-color: rgba(225, 48, 108, 0.25);
+  box-shadow:
+    0 4px 12px rgba(17, 24, 39, 0.04),
+    0 20px 38px -16px rgba(131, 58, 180, 0.14);
+}
+
+/* Subtle glassmorphism sticky navbar */
+.light-glass-nav {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Animated rotating Instagram-inspired profile ring */
+@keyframes ringRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-ring-spinner {
+  background: conic-gradient(
+    from 0deg,
+    #833ab4,
+    #e1306c,
+    #f77737,
+    #fdcb58,
+    #f77737,
+    #e1306c,
+    #833ab4
+  );
+  animation: ringRotate 9s linear infinite;
+}
+
+.group:hover .profile-ring-spinner {
+  animation-duration: 4.5s;
+}
+
+/* Subtle floating modal pop-in animation */
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.modal-pop-in {
+  animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating light-pink circular social icon buttons above profile photo */
+.social-arc-btn {
+  background-color: #fce7f3;
+  border: 1.5px solid #f9a8d4;
+  color: #be185d;
+  box-shadow:
+    0 10px 24px -8px rgba(190, 24, 93, 0.25),
+    0 4px 10px -4px rgba(17, 24, 39, 0.08);
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.social-arc-btn:hover {
+  background-color: #fbcfe8;
+  border-color: #f472b6;
+  color: #9d174d;
+  box-shadow:
+    0 14px 28px -8px rgba(190, 24, 93, 0.34),
+    0 6px 12px -4px rgba(17, 24, 39, 0.1);
+}
+
+/* Gentle hover gradient pill transition */
+.interest-pill {
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  transition:
+    background 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interest-pill:hover {
+  border-color: rgba(225, 48, 108, 0.38);
+  color: #111827;
+  background: linear-gradient(
+    135deg,
+    rgba(131, 58, 180, 0.06) 0%,
+    rgba(225, 48, 108, 0.07) 52%,
+    rgba(247, 119, 55, 0.06) 100%
+  );
+}
+
+.interest-pill-active {
+  background: linear-gradient(135deg, #833ab4 0%, #e1306c 52%, #f77737 100%);
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px -6px rgba(225, 48, 108, 0.42);
+}
+
+/* Compositor-only scroll reveal transitions */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.status-dot-pulse {
+  animation: subtlePulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .profile-ring-spinner,
+  .status-dot-pulse,
+  .modal-pop-in {
+    animation: none;
+  }
+  .portfolio-card,
+  .portfolio-card:hover,
+  .social-arc-btn {
+    transform: none;
+    transition: none;
+  }
+}
